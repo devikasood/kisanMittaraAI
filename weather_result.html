@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Results</title>
+</head>
+<body>
+    <h2>Weather in {{ city }}</h2>
+    {% if weather.error %}
+        <p>Error: {{ weather.error }}</p>
+    {% else %}
+        <p>Temperature: {{ weather.temperature }} °C</p>
+        <p>Humidity: {{ weather.humidity }} %</p>
+        <p>Condition: {{ weather.condition }}</p>
+        <p>Wind Speed: {{ weather.wind_speed }} m/s</p>
+        <p>Cloud Cover: {{ weather.clouds }} %</p>
+
+        <h3>General Weather Alerts:</h3>
+        {% if general_alerts %}
+            <ul>
+                {% for msg in general_alerts %}
+                    <li>{{ msg }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No major weather alerts.</p>
+        {% endif %}
+
+        <h3>Crop-Specific Alerts:</h3>
+        {% if alerts %}
+            <ul>
+                {% for msg in alerts %}
+                    <li>{{ msg }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No crop alerts today.</p>
+        {% endif %}
+    {% endif %}
+
+    <br>
+    <a href="/web/weather_form">🔙 Back</a>
+</body>
+</html>
